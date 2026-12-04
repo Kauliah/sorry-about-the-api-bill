@@ -23,6 +23,11 @@ LINE = (
 
 
 def main() -> None:
+    words = LINE.split()
+    if len(words) > 20:
+        raise SystemExit(f"line has {len(words)} words, over the 20-word cap")
+    if len(LINE) > 140:
+        raise SystemExit(f"line has {len(LINE)} characters, over the 140-char cap")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
